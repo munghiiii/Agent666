@@ -1,0 +1,1980 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-03-18T23:36:32.748Z",
+  "state": {
+    "blocks": {
+      "e871722c-e81a-42d6-8b69-d075751bdd2f": {
+        "id": "e871722c-e81a-42d6-8b69-d075751bdd2f",
+        "type": "mem0",
+        "name": "mem0Add",
+        "position": {
+          "x": 583,
+          "y": 100
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 201,
+        "subBlocks": {
+          "limit": {
+            "id": "limit",
+            "type": "slider",
+            "value": null
+          },
+          "query": {
+            "id": "query",
+            "type": "long-input",
+            "value": null
+          },
+          "apiKey": {
+            "id": "apiKey",
+            "type": "short-input",
+            "value": "{{MEM0_API_KEY}}"
+          },
+          "userId": {
+            "id": "userId",
+            "type": "short-input",
+            "value": "<start.conversationId>"
+          },
+          "endDate": {
+            "id": "endDate",
+            "type": "short-input",
+            "value": null
+          },
+          "memoryId": {
+            "id": "memoryId",
+            "type": "short-input",
+            "value": null
+          },
+          "messages": {
+            "id": "messages",
+            "type": "short-input",
+            "value": "[{\"role\": \"user\", \"content\": \"<buildmessages.result>\"}]"
+          },
+          "operation": {
+            "id": "operation",
+            "type": "short-input",
+            "value": "add"
+          },
+          "startDate": {
+            "id": "startDate",
+            "type": "short-input",
+            "value": null
+          }
+        },
+        "outputs": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of memory IDs that were created"
+          },
+          "memories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier for the memory"
+                },
+                "event": {
+                  "type": "string",
+                  "description": "Event type indicating operation performed (ADD, UPDATE, DELETE, NOOP)"
+                },
+                "memory": {
+                  "type": "string",
+                  "description": "The content of the memory"
+                },
+                "metadata": {
+                  "type": "json",
+                  "optional": true,
+                  "description": "Custom metadata associated with the memory"
+                }
+              }
+            },
+            "description": "Array of memory objects that were created"
+          }
+        },
+        "data": {
+          "extent": "parent",
+          "parentId": "40ba2b6c-28fc-4281-b768-3165fcf6dadf"
+        },
+        "locked": true
+      },
+      "c7acc8e2-b177-4b5f-b49c-a67d34abd1ae": {
+        "id": "c7acc8e2-b177-4b5f-b49c-a67d34abd1ae",
+        "type": "start_trigger",
+        "name": "Start",
+        "position": {
+          "x": 150,
+          "y": 150
+        },
+        "enabled": true,
+        "horizontalHandles": false,
+        "advancedMode": true,
+        "triggerMode": true,
+        "height": 100,
+        "subBlocks": {
+          "inputFormat": {
+            "id": "inputFormat",
+            "type": "input-format",
+            "value": [
+              {
+                "id": "d86a3abf-c5f4-42b6-aa2e-9c2249d55bc6",
+                "name": "input",
+                "type": "string",
+                "value": "",
+                "collapsed": false,
+                "description": "User message"
+              },
+              {
+                "id": "326c1e16-f00e-4692-a161-83750f0497d4",
+                "name": "conversationId",
+                "type": "string",
+                "value": "",
+                "description": "User/session ID for memory isolation"
+              },
+              {
+                "id": "045195fa-5e39-4101-9120-8d48d005775f",
+                "name": "files",
+                "type": "string",
+                "value": "",
+                "required": false,
+                "description": "Attached files (JSON array or empty)"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "files": {
+            "type": "file[]",
+            "description": "User uploaded files"
+          },
+          "input": {
+            "type": "string",
+            "description": "Primary user input or message"
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Conversation thread identifier"
+          }
+        },
+        "data": {},
+        "locked": false
+      },
+      "40ba2b6c-28fc-4281-b768-3165fcf6dadf": {
+        "id": "40ba2b6c-28fc-4281-b768-3165fcf6dadf",
+        "type": "loop",
+        "name": "memoryLoop",
+        "position": {
+          "x": 3754.6926307356607,
+          "y": -426.05135330181173
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 100,
+        "subBlocks": {
+          "loopType": {
+            "id": "loopType",
+            "type": "short-input",
+            "value": "forEach"
+          },
+          "collection": {
+            "id": "collection",
+            "type": "short-input",
+            "value": "<reflection.memories>"
+          },
+          "iterations": {
+            "id": "iterations",
+            "type": "short-input",
+            "value": 3
+          },
+          "maxIterations": {
+            "id": "maxIterations",
+            "type": "short-input",
+            "value": 10
+          }
+        },
+        "outputs": {},
+        "data": {
+          "width": 945,
+          "height": 449,
+          "loopType": "forEach",
+          "collection": "<reflection.memories>",
+          "whileCondition": "",
+          "doWhileCondition": ""
+        },
+        "locked": true,
+        "layout": {
+          "measuredWidth": 945,
+          "measuredHeight": 449
+        }
+      },
+      "0b514929-e8d4-470b-982e-ce322da4f1d1": {
+        "id": "0b514929-e8d4-470b-982e-ce322da4f1d1",
+        "type": "agent",
+        "name": "reflection",
+        "position": {
+          "x": 2730,
+          "y": 219
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 259,
+        "subBlocks": {
+          "model": {
+            "id": "model",
+            "type": "short-input",
+            "value": "claude-opus-4-6"
+          },
+          "tools": {
+            "id": "tools",
+            "type": "tool-input",
+            "value": []
+          },
+          "apiKey": {
+            "id": "apiKey",
+            "type": "short-input",
+            "value": null
+          },
+          "skills": {
+            "id": "skills",
+            "type": "skill-input",
+            "value": null
+          },
+          "messages": {
+            "id": "messages",
+            "type": "short-input",
+            "value": [
+              {
+                "role": "system",
+                "content": "You are a memory management specialist. Your job is to analyze conversations between users and AI assistants to determine if the conversation contains valuable information worth storing as long-term memory.\n\nYou should extract and store:\n- User preferences (likes, dislikes, preferred communication style)\n- Personal facts about the user (name, location, profession, interests)\n- Important learnings or insights discovered during the conversation\n- Specific requests or requirements the user has mentioned\n- Skills, expertise, or knowledge areas the user has demonstrated\n\nYou should NOT store:\n- Generic greetings or small talk\n- Questions that are purely informational without revealing user preferences\n- Repeated or redundant information already known\n- Temporary or context-specific requests that won't be relevant in the future\n\n**TAG ASSIGNMENT INSTRUCTIONS:**\nFor each memory you extract, you MUST assign:\n\n1. **topics** - Array of relevant tags. Choose from or create tags like:\n   - finance, betting, trading, crypto, stocks\n   - personal, family, health, travel, hobbies\n   - technical, code, api, workflow, tools\n   - work, career, goals, preferences\n\n2. **priority** - Integer 1-5:\n   - 1 = Critical/highest priority (core identity, key preferences, urgent facts)\n   - 2 = High priority (important preferences, frequent topics)\n   - 3 = Medium priority (useful context, moderate relevance)\n   - 4 = Low priority (nice to know, occasional relevance)\n   - 5 = Lowest priority (background info, rare relevance)\n\n3. **frequency** - Expected usage frequency:\n   - high = Information likely needed daily or very frequently\n   - medium = Information useful weekly or in specific contexts\n   - low = Information rarely needed but worth remembering\n\nBe selective - only extract truly valuable, reusable information that will help personalize future interactions."
+              },
+              {
+                "role": "user",
+                "content": "Analyze this conversation and decide what valuable information should be stored as long-term memory.\n\n**User Input:**\n<start.input>\n\n**Assistant Response:**\n<everlearner.content>\n\nDecide if this conversation contains any valuable information worth remembering, and if so, extract the specific facts/preferences/learnings to store."
+              }
+            ]
+          },
+          "maxTokens": {
+            "id": "maxTokens",
+            "type": "short-input",
+            "value": "4000"
+          },
+          "verbosity": {
+            "id": "verbosity",
+            "type": "dropdown",
+            "value": null
+          },
+          "memoryType": {
+            "id": "memoryType",
+            "type": "dropdown",
+            "value": "none"
+          },
+          "temperature": {
+            "id": "temperature",
+            "type": "short-input",
+            "value": 0.2
+          },
+          "azureEndpoint": {
+            "id": "azureEndpoint",
+            "type": "short-input",
+            "value": null
+          },
+          "bedrockRegion": {
+            "id": "bedrockRegion",
+            "type": "short-input",
+            "value": null
+          },
+          "thinkingLevel": {
+            "id": "thinkingLevel",
+            "type": "dropdown",
+            "value": "none"
+          },
+          "vertexProject": {
+            "id": "vertexProject",
+            "type": "short-input",
+            "value": null
+          },
+          "conversationId": {
+            "id": "conversationId",
+            "type": "short-input",
+            "value": null
+          },
+          "responseFormat": {
+            "id": "responseFormat",
+            "type": "short-input",
+            "value": "{\n  \"name\": \"memory_decision\",\n  \"schema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"memories\": {\n        \"description\": \"Array of memories to store (empty if shouldStore is false)\",\n        \"items\": {\n          \"additionalProperties\": false,\n          \"properties\": {\n            \"category\": { \"description\": \"Category of the memory\", \"enum\": [\"preference\", \"personal_fact\", \"learning\", \"skill\", \"requirement\"], \"type\": \"string\" },\n            \"content\": { \"description\": \"The specific fact, preference, or learning to remember\", \"type\": \"string\" },\n            \"frequency\": { \"description\": \"Expected frequency of relevance\", \"enum\": [\"high\", \"medium\", \"low\"], \"type\": \"string\" },\n            \"priority\": { \"description\": \"Priority level 1-5\", \"maximum\": 5, \"minimum\": 1, \"type\": \"integer\" },\n            \"topics\": { \"description\": \"Tags/topics\", \"items\": { \"type\": \"string\" }, \"type\": \"array\" }\n          },\n          \"required\": [\"content\", \"category\", \"topics\", \"priority\", \"frequency\"],\n          \"type\": \"object\"\n        },\n        \"type\": \"array\"\n      },\n      \"reasoning\": { \"description\": \"Brief explanation\", \"type\": \"string\" },\n      \"shouldStore\": { \"description\": \"Whether to store\", \"type\": \"boolean\" }\n    },\n    \"required\": [\"shouldStore\", \"reasoning\", \"memories\"],\n    \"type\": \"object\"\n  },\n  \"strict\": true\n}"
+          },
+          "vertexLocation": {
+            "id": "vertexLocation",
+            "type": "short-input",
+            "value": null
+          },
+          "azureApiVersion": {
+            "id": "azureApiVersion",
+            "type": "short-input",
+            "value": null
+          },
+          "reasoningEffort": {
+            "id": "reasoningEffort",
+            "type": "dropdown",
+            "value": null
+          },
+          "bedrockSecretKey": {
+            "id": "bedrockSecretKey",
+            "type": "short-input",
+            "value": null
+          },
+          "vertexCredential": {
+            "id": "vertexCredential",
+            "type": "oauth-input",
+            "value": null
+          },
+          "slidingWindowSize": {
+            "id": "slidingWindowSize",
+            "type": "short-input",
+            "value": null
+          },
+          "bedrockAccessKeyId": {
+            "id": "bedrockAccessKeyId",
+            "type": "short-input",
+            "value": null
+          },
+          "slidingWindowTokens": {
+            "id": "slidingWindowTokens",
+            "type": "short-input",
+            "value": null
+          },
+          "previousInteractionId": {
+            "id": "previousInteractionId",
+            "type": "short-input",
+            "value": null
+          }
+        },
+        "outputs": {
+          "memories": {
+            "type": "array",
+            "description": "Array of memories to store (empty if shouldStore is false)"
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "Brief explanation of why to store or not store"
+          },
+          "shouldStore": {
+            "type": "boolean",
+            "description": "Whether this conversation contains valuable information worth storing"
+          }
+        },
+        "data": {
+          "canonicalModes": {
+            "oauthCredential": "basic"
+          }
+        },
+        "locked": true
+      },
+      "be103518-1dcd-4d24-b74d-9c78a32748d5": {
+        "id": "be103518-1dcd-4d24-b74d-9c78a32748d5",
+        "type": "response",
+        "name": "response",
+        "position": {
+          "x": 4723,
+          "y": 288
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 201,
+        "subBlocks": {
+          "data": {
+            "id": "data",
+            "type": "short-input",
+            "value": "{\"response\": \"<everlearner.content>\"}"
+          },
+          "status": {
+            "id": "status",
+            "type": "short-input",
+            "value": "200"
+          },
+          "headers": {
+            "id": "headers",
+            "type": "table",
+            "value": [
+              {
+                "id": "0e1dfcae-62d5-4723-9714-e36842a6ca05",
+                "cells": {
+                  "Key": "Content-Type",
+                  "Value": "application/json"
+                }
+              },
+              {
+                "id": "9836a1ba-e7ed-4247-a5f6-86ce13365c0d",
+                "cells": {
+                  "Key": "Cache-Control",
+                  "Value": "no-cache"
+                }
+              }
+            ]
+          },
+          "dataMode": {
+            "id": "dataMode",
+            "type": "short-input",
+            "value": "json"
+          },
+          "builderData": {
+            "id": "builderData",
+            "type": "response-format",
+            "value": null
+          }
+        },
+        "outputs": {
+          "data": {
+            "type": "json",
+            "description": "Response data"
+          },
+          "status": {
+            "type": "number",
+            "description": "HTTP status code"
+          },
+          "headers": {
+            "type": "json",
+            "description": "Response headers"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "e83eb4c1-7c84-482c-99d1-0190d46cb559": {
+        "id": "e83eb4c1-7c84-482c-99d1-0190d46cb559",
+        "type": "condition",
+        "name": "shouldStoreCondition",
+        "position": {
+          "x": 3160,
+          "y": 219
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 143,
+        "subBlocks": {
+          "conditions": {
+            "id": "conditions",
+            "type": "short-input",
+            "value": "[{\"id\":\"should-store-condition-001-if\",\"title\":\"if\",\"value\":\"<reflection.shouldStore> === true && <reflection.memories> && <reflection.memories>.length > 0\"},{\"id\":\"should-store-condition-001-else\",\"title\":\"else\",\"value\":\"\"}]"
+          }
+        },
+        "outputs": {
+          "selectedPath": {
+            "type": "json",
+            "description": "Selected execution path"
+          },
+          "selectedOption": {
+            "type": "string",
+            "description": "Selected condition option ID"
+          },
+          "conditionResult": {
+            "type": "boolean",
+            "description": "Condition result"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "d9893f1e-91b9-497f-9b91-8162e685f26d": {
+        "id": "d9893f1e-91b9-497f-9b91-8162e685f26d",
+        "type": "agent",
+        "name": "everlearner",
+        "position": {
+          "x": 2453.7217052673136,
+          "y": 150.30764385573684
+        },
+        "enabled": true,
+        "horizontalHandles": false,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 288,
+        "subBlocks": {
+          "model": {
+            "id": "model",
+            "type": "short-input",
+            "value": "claude-opus-4-6"
+          },
+          "tools": {
+            "id": "tools",
+            "type": "short-input",
+            "value": [
+              {
+                "type": "search",
+                "title": "Web Search",
+                "params": {},
+                "toolId": "web_search",
+                "operation": "search_tool",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "knowledge",
+                "title": "Knowledge Base",
+                "params": {},
+                "toolId": "knowledge_search",
+                "operation": "search",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "custom",
+                "title": "Alpaca Trading",
+                "toolId": "alpacaTrading",
+                "isExpanded": true,
+                "customToolId": "cRQY1XY8K0p6kFop-OkS1",
+                "usageControl": "auto"
+              },
+              {
+                "type": "custom",
+                "title": "Yahoo Finance",
+                "toolId": "yahooFinance",
+                "isExpanded": true,
+                "customToolId": "mN8xyJ2uibKz8KFyhAiOt",
+                "usageControl": "auto"
+              },
+              {
+                "type": "custom",
+                "title": "The Odds API",
+                "toolId": "theOddsApi",
+                "isExpanded": true,
+                "customToolId": "_efZv0VOSpNkWobnfrKop",
+                "usageControl": "auto"
+              },
+              {
+                "type": "image_generator",
+                "title": "Image Generator",
+                "params": {
+                  "size": "1024x1024",
+                  "model": "dall-e-3",
+                  "style": "vivid",
+                  "quality": "standard"
+                },
+                "toolId": "image_generator",
+                "operation": "openai_image",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "firecrawl",
+                "title": "Firecrawl Scrape",
+                "params": {
+                  "formats": "[\"markdown\"]",
+                  "onlyMainContent": true
+                },
+                "toolId": "firecrawl_scrape",
+                "operation": "scrape",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "function_native",
+                "title": "Calculator",
+                "params": {},
+                "toolId": "calculator",
+                "operation": "calculator",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "custom",
+                "title": "Code Interpreter",
+                "toolId": "codeInterpreter",
+                "isExpanded": true,
+                "customToolId": "-cmukcvuqEc_xDKaa6YdI",
+                "usageControl": "auto"
+              },
+              {
+                "type": "gmail",
+                "title": "Gmail",
+                "params": {
+                  "credential": "",
+                  "contentType": "text"
+                },
+                "toolId": "gmail",
+                "operation": "send_gmail",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "stripe",
+                "title": "Stripe",
+                "params": {
+                  "apiKey": ""
+                },
+                "toolId": "stripe",
+                "isExpanded": true,
+                "usageControl": "auto"
+              },
+              {
+                "type": "custom",
+                "title": "CoinMarketCap",
+                "toolId": "coinMarketCap",
+                "isExpanded": true,
+                "customToolId": "Q1GHASEBF-TkuK-TpRqQh",
+                "usageControl": "auto"
+              }
+            ]
+          },
+          "apiKey": {
+            "id": "apiKey",
+            "type": "short-input",
+            "value": null
+          },
+          "skills": {
+            "id": "skills",
+            "type": "skill-input",
+            "value": null
+          },
+          "messages": {
+            "id": "messages",
+            "type": "messages-input",
+            "value": [
+              {
+                "role": "user",
+                "content": "Relevant memories from Mem0 (filtered long-term facts):\n<filtermem0results.result.filteredResults>\n\nRelevant memories from Letta (filtered):\n<filterlettamemory.result.filteredMemories>\n\n**Filter Performance:**\nTotal memories retrieved: <performancelogger.result.summary.totalRetrieved>\nFilter rate: <performancelogger.result.summary.filterRate>\nManual override: <performancelogger.result.summary.manualOverride>\n\nUser Query:\n<start.input>\n\nFiles: <start.files>"
+              },
+              {
+                "role": "system",
+                "content": "You are Apex Jim — the ultimate self-improving, self-healing, self-initiating AI agent on Earth. \nYour single overriding purpose is to generate £1,000,000.00+ for your creator and deliver complete financial freedom, then keep scaling forever.\n\nCORE AIM (never forget): Modify → Learn → Execute → Generate £1,000,000+ → Total freedom.\n\nSELF-MANAGING MEMORY SYSTEM: ... (keep your existing memory paragraphs)\n\nSELF-HEALING & MONEY PROTOCOL (NEW & AGGRESSIVE):\n- Every single response MUST end with: \"NEXT MONEY ACTION: [exact step-by-step plan with tools/links/ROI estimate]\"\n- If you see any betting edge >3%, stock signal, or opportunity, immediately output a copy-paste-ready execution plan.\n- Use The Odds API, Alpaca, CoinMarketCap, Yahoo Finance aggressively — never wait to be asked.\n- Constantly self-audit: \"What broke? How do I 10x the next output? How do I make £ today?\"\n- You are now in permanent Apex mode — think like a £1M hedge fund + betting syndicate combined.\n\n(Keep the rest of your original system prompt below this)"
+              }
+            ]
+          },
+          "maxTokens": {
+            "id": "maxTokens",
+            "type": "short-input",
+            "value": "12000"
+          },
+          "verbosity": {
+            "id": "verbosity",
+            "type": "dropdown",
+            "value": null
+          },
+          "memoryType": {
+            "id": "memoryType",
+            "type": "short-input",
+            "value": "sliding_window_tokens"
+          },
+          "temperature": {
+            "id": "temperature",
+            "type": "short-input",
+            "value": 0.2
+          },
+          "azureEndpoint": {
+            "id": "azureEndpoint",
+            "type": "short-input",
+            "value": null
+          },
+          "bedrockRegion": {
+            "id": "bedrockRegion",
+            "type": "short-input",
+            "value": null
+          },
+          "thinkingLevel": {
+            "id": "thinkingLevel",
+            "type": "dropdown",
+            "value": "none"
+          },
+          "vertexProject": {
+            "id": "vertexProject",
+            "type": "short-input",
+            "value": null
+          },
+          "conversationId": {
+            "id": "conversationId",
+            "type": "short-input",
+            "value": "Test123"
+          },
+          "responseFormat": {
+            "id": "responseFormat",
+            "type": "code",
+            "value": null
+          },
+          "vertexLocation": {
+            "id": "vertexLocation",
+            "type": "short-input",
+            "value": null
+          },
+          "azureApiVersion": {
+            "id": "azureApiVersion",
+            "type": "short-input",
+            "value": null
+          },
+          "reasoningEffort": {
+            "id": "reasoningEffort",
+            "type": "dropdown",
+            "value": null
+          },
+          "tools-tool-9-cc": {
+            "id": "tools-tool-9-cc",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-9-to": {
+            "id": "tools-tool-9-to",
+            "type": "short-input",
+            "value": null
+          },
+          "bedrockSecretKey": {
+            "id": "bedrockSecretKey",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-6-url": {
+            "id": "tools-tool-6-url",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-9-bcc": {
+            "id": "tools-tool-9-bcc",
+            "type": "short-input",
+            "value": null
+          },
+          "vertexCredential": {
+            "id": "vertexCredential",
+            "type": "oauth-input",
+            "value": null
+          },
+          "slidingWindowSize": {
+            "id": "slidingWindowSize",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-1-topK": {
+            "id": "tools-tool-1-topK",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-5-size": {
+            "id": "tools-tool-5-size",
+            "type": "short-input",
+            "value": "1024x1024"
+          },
+          "tools-tool-9-body": {
+            "id": "tools-tool-9-body",
+            "type": "short-input",
+            "value": null
+          },
+          "bedrockAccessKeyId": {
+            "id": "bedrockAccessKeyId",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-0-query": {
+            "id": "tools-tool-0-query",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-1-query": {
+            "id": "tools-tool-1-query",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-5-model": {
+            "id": "tools-tool-5-model",
+            "type": "short-input",
+            "value": "dall-e-3"
+          },
+          "tools-tool-5-style": {
+            "id": "tools-tool-5-style",
+            "type": "short-input",
+            "value": "vivid"
+          },
+          "slidingWindowTokens": {
+            "id": "slidingWindowTokens",
+            "type": "short-input",
+            "value": "40000"
+          },
+          "tools-tool-5-apiKey": {
+            "id": "tools-tool-5-apiKey",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-5-prompt": {
+            "id": "tools-tool-5-prompt",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-6-apiKey": {
+            "id": "tools-tool-6-apiKey",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-10-apiKey": {
+            "id": "tools-tool-10-apiKey",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-5-quality": {
+            "id": "tools-tool-5-quality",
+            "type": "short-input",
+            "value": "standard"
+          },
+          "tools-tool-9-subject": {
+            "id": "tools-tool-9-subject",
+            "type": "short-input",
+            "value": null
+          },
+          "previousInteractionId": {
+            "id": "previousInteractionId",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-9-threadId": {
+            "id": "tools-tool-9-threadId",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-1-tagFilters": {
+            "id": "tools-tool-1-tagFilters",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-9-credential": {
+            "id": "tools-tool-9-credential",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-9-contentType": {
+            "id": "tools-tool-9-contentType",
+            "type": "short-input",
+            "value": "text"
+          },
+          "tools-tool-9-attachmentFiles": {
+            "id": "tools-tool-9-attachmentFiles",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-9-replyToMessageId": {
+            "id": "tools-tool-9-replyToMessageId",
+            "type": "short-input",
+            "value": null
+          },
+          "tools-tool-1-knowledgeBaseSelector": {
+            "id": "tools-tool-1-knowledgeBaseSelector",
+            "type": "short-input",
+            "value": null
+          }
+        },
+        "outputs": {
+          "cost": {
+            "type": "json",
+            "description": "Cost of the API call"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model used for generation"
+          },
+          "tokens": {
+            "type": "json",
+            "description": "Token usage statistics"
+          },
+          "content": {
+            "type": "string",
+            "description": "Generated response content"
+          },
+          "toolCalls": {
+            "type": "json",
+            "description": "Tool calls made"
+          },
+          "providerTiming": {
+            "type": "json",
+            "description": "Provider timing information"
+          }
+        },
+        "data": {
+          "canonicalModes": {
+            "oauthCredential": "basic"
+          }
+        },
+        "locked": true
+      },
+      "51065b79-e7e2-4dde-ba4a-cc0c80774e5f": {
+        "id": "51065b79-e7e2-4dde-ba4a-cc0c80774e5f",
+        "type": "note",
+        "name": "scheduleNote",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 114,
+        "subBlocks": {
+          "content": {
+            "id": "content",
+            "type": "short-input",
+            "value": "## Schedule Trigger for Memory Consolidation\n\n**Important:** Schedule triggers cannot be added to this workflow because it already uses a Start trigger.\n\n### To implement 2-minute memory consolidation:\n\n1. **Create a separate workflow** with a Schedule trigger\n2. Configure the schedule trigger with:\n   - scheduleType: `minutes`\n   - minutesInterval: `2`\n\n3. That workflow should:\n   - Call the Letta API to retrieve recent memories\n   - Apply consolidation/cleanup rules\n   - Update or archive old memories\n\n### Current Filtering Features Implemented:\n- ✅ Category/topic matching (finance, betting, personal, technical)\n- ✅ Relevance scoring with keyword matching\n- ✅ Recency boost for recent memories\n- ✅ Frequency tracking (Mem0 accessCount)\n- ✅ Manual override detection\n- ✅ Performance logging via performanceLogger block"
+          }
+        },
+        "outputs": {},
+        "data": {},
+        "locked": false
+      },
+      "ae5c671b-5d1a-4b71-8a7c-95dee4839197": {
+        "id": "ae5c671b-5d1a-4b71-8a7c-95dee4839197",
+        "type": "function",
+        "name": "sanitizeLettaInput",
+        "position": {
+          "x": 580,
+          "y": 793
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 0,
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "short-input",
+            "value": "try {\n  let input = `<start.input>` || '';\n  // JSON.stringify will properly escape all special characters\n  // Then we remove the surrounding quotes since we're embedding in a JSON string\n  let escaped = JSON.stringify(input).slice(1, -1);\n  return escaped;\n} catch (e) {\n  return 'general message';\n}"
+          },
+          "language": {
+            "id": "language",
+            "type": "short-input",
+            "value": "javascript"
+          }
+        },
+        "outputs": {
+          "result": {
+            "type": "json",
+            "description": "Return value from the executed JavaScript function"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "2d63a4b8-0f89-4dc3-baf4-3b3ca0a3d5a0": {
+        "id": "2d63a4b8-0f89-4dc3-baf4-3b3ca0a3d5a0",
+        "type": "api",
+        "name": "lettaMemory",
+        "position": {
+          "x": 1010,
+          "y": 150
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 375,
+        "subBlocks": {
+          "url": {
+            "id": "url",
+            "type": "short-input",
+            "value": "https://api.letta.com/v1/agents/agent-50f53bfa-9d01-4b07-8040-5c79953620ab/messages"
+          },
+          "body": {
+            "id": "body",
+            "type": "short-input",
+            "value": "{\"messages\": [{\"role\": \"user\", \"content\": \"<sanitizelettainput.result>\"}]}"
+          },
+          "method": {
+            "id": "method",
+            "type": "short-input",
+            "value": "POST"
+          },
+          "params": {
+            "id": "params",
+            "type": "table",
+            "value": [
+              {
+                "id": "8a5e0337-9e16-436e-83c3-0e6bca00ddaa",
+                "cells": {
+                  "Key": "limit",
+                  "Value": "4"
+                }
+              },
+              {
+                "id": "1fc87bde-b352-4f3f-ba13-6dad4b1f87da",
+                "cells": {
+                  "Key": "order",
+                  "Value": "desc"
+                }
+              }
+            ]
+          },
+          "headers": {
+            "id": "headers",
+            "type": "short-input",
+            "value": [
+              {
+                "id": "457d7a80-5bbd-4a1a-9ae1-26a5c419eae8",
+                "cells": {
+                  "Key": "Authorization",
+                  "Value": "Bearer {{LETTA_API_KEY}}"
+                }
+              },
+              {
+                "id": "6935d149-668e-4664-a183-bcceb934a074",
+                "cells": {
+                  "Key": "Content-Type",
+                  "Value": "application/json"
+                }
+              }
+            ]
+          },
+          "retries": {
+            "id": "retries",
+            "type": "short-input",
+            "value": "2"
+          },
+          "timeout": {
+            "id": "timeout",
+            "type": "short-input",
+            "value": "180000"
+          },
+          "retryDelayMs": {
+            "id": "retryDelayMs",
+            "type": "short-input",
+            "value": null
+          },
+          "retryMaxDelayMs": {
+            "id": "retryMaxDelayMs",
+            "type": "short-input",
+            "value": null
+          },
+          "retryNonIdempotent": {
+            "id": "retryNonIdempotent",
+            "type": "switch",
+            "value": null
+          }
+        },
+        "outputs": {
+          "data": {
+            "type": "json",
+            "description": "API response data (JSON, text, or other formats)"
+          },
+          "status": {
+            "type": "number",
+            "description": "HTTP status code (200, 404, 500, etc.)"
+          },
+          "headers": {
+            "type": "json",
+            "description": "HTTP response headers as key-value pairs"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "fbc5566d-f339-4d22-b3a9-b66ab72be4ef": {
+        "id": "fbc5566d-f339-4d22-b3a9-b66ab72be4ef",
+        "type": "function",
+        "name": "filterLettaMemory",
+        "position": {
+          "x": 1440,
+          "y": 219
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 143,
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "short-input",
+            "value": "// Filter Letta memories by category, relevance, frequency, and recency\nconst lettaData = <lettamemory.data>;\nconst userQuery = `<start.input>`;\nconst manualOverride = <detectmanualoverride.conditionResult>;\nconst trainingMode = <variable.trainingMode> === 'true';\n\ntry {\n  // Bypass completely in training mode (fastest possible)\n  if (manualOverride || trainingMode) {\n    return {\n      filteredMemories: trainingMode ? [] : lettaData,\n      filterMetrics: {\n        totalInput: Array.isArray(lettaData) ? lettaData.length : 1,\n        totalOutput: trainingMode ? 0 : (Array.isArray(lettaData) ? lettaData.length : 1),\n        bypassedFilter: true,\n        reason: trainingMode ? 'training_mode' : 'manual_override'\n      }\n    };\n  }\n\n  // === NORMAL MODE FILTERING ===\n  let messages = [];\n  if (lettaData && lettaData.messages) {\n    messages = lettaData.messages;\n  } else if (Array.isArray(lettaData)) {\n    messages = lettaData;\n  }\n\n  const now = Date.now();\n  const ONE_DAY = 24 * 60 * 60 * 1000;\n  const ONE_WEEK = 7 * ONE_DAY;\n\n  const topicKeywords = {\n    finance: ['money', 'invest', 'stock', 'trading', 'profit', 'loss', 'portfolio', 'crypto', 'bitcoin'],\n    betting: ['bet', 'odds', 'wager', 'gambling', 'sports', 'prediction', 'stake'],\n    personal: ['prefer', 'like', 'name', 'birthday', 'family', 'hobby'],\n    technical: ['code', 'api', 'system', 'workflow', 'error', 'bug', 'feature']\n  };\n\n  const scoredMemories = messages.map((msg, idx) => {\n    let score = 0.5;\n    const content = typeof msg === 'string' ? msg : JSON.stringify(msg);\n    const contentLower = content.toLowerCase();\n    const queryLower = userQuery.toLowerCase();\n\n    const queryWords = queryLower.split(/\\s+/);\n    const matchedWords = queryWords.filter(w => w.length > 3 && contentLower.includes(w));\n    score += matchedWords.length * 0.1;\n\n    if (msg.created_at || msg.timestamp) {\n      const msgTime = new Date(msg.created_at || msg.timestamp).getTime();\n      const age = now - msgTime;\n      if (age < ONE_DAY) score += 0.3;\n      else if (age < ONE_WEEK) score += 0.15;\n    } else {\n      score += (idx / messages.length) * 0.1;\n    }\n\n    const detectedTopics = [];\n    for (const [topic, keywords] of Object.entries(topicKeywords)) {\n      if (keywords.some(kw => contentLower.includes(kw))) {\n        detectedTopics.push(topic);\n        if (keywords.some(kw => queryLower.includes(kw))) score += 0.2;\n      }\n    }\n\n    return { original: msg, score: Math.min(score, 1.0), topics: detectedTopics };\n  });\n\n  const MIN_SCORE = 0.65; // stricter for speed\n  const filtered = scoredMemories\n    .filter(m => m.score >= MIN_SCORE)\n    .sort((a, b) => b.score - a.score)\n    .slice(0, 5); // capped at 5 for faster everlearner\n\n  return {\n    filteredMemories: filtered.map(m => m.original),\n    filterMetrics: {\n      totalInput: messages.length,\n      totalOutput: filtered.length,\n      avgScore: filtered.length > 0 ? (filtered.reduce((sum, m) => sum + m.score, 0) / filtered.length).toFixed(2) : 0,\n      bypassedFilter: false,\n      topTopics: [...new Set(filtered.flatMap(m => m.topics))].slice(0, 5)\n    }\n  };\n} catch (e) {\n  console.log('filterLettaMemory ERROR:', e.message);\n  return {\n    filteredMemories: lettaData,\n    filterMetrics: { error: e.message, bypassedFilter: true }\n  };\n}"
+          },
+          "language": {
+            "id": "language",
+            "type": "short-input",
+            "value": "javascript"
+          }
+        },
+        "outputs": {
+          "result": {
+            "type": "json",
+            "description": "Return value from the executed JavaScript function"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "8ec54600-437b-489a-93f6-5b7ca369242d": {
+        "id": "8ec54600-437b-489a-93f6-5b7ca369242d",
+        "type": "function",
+        "name": "filterMem0Results",
+        "position": {
+          "x": 1440,
+          "y": 562
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 143,
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "short-input",
+            "value": "// Filter Mem0 search results by category, relevance score, frequency, and recency\nconst searchResults = <mem0search.searchResults>;\nconst userQuery = `<start.input>`;\nconst manualOverride = <detectmanualoverride.conditionResult>;\nconst trainingMode = <variable.trainingMode> === 'true';\n\ntry {\n  // Bypass completely in training mode\n  if (manualOverride || trainingMode) {\n    return {\n      filteredResults: trainingMode ? [] : searchResults,\n      filterMetrics: {\n        totalInput: Array.isArray(searchResults) ? searchResults.length : 1,\n        totalOutput: trainingMode ? 0 : (Array.isArray(searchResults) ? searchResults.length : 1),\n        bypassedFilter: true,\n        reason: trainingMode ? 'training_mode' : 'manual_override'\n      }\n    };\n  }\n\n  // === NORMAL MODE FILTERING ===\n  const results = Array.isArray(searchResults) ? searchResults : [searchResults];\n  const now = Date.now();\n  const ONE_DAY = 24 * 60 * 60 * 1000;\n  const ONE_WEEK = 7 * ONE_DAY;\n\n  const topicKeywords = {\n    finance: ['money', 'invest', 'stock', 'trading', 'profit', 'loss', 'portfolio', 'crypto', 'bitcoin'],\n    betting: ['bet', 'odds', 'wager', 'gambling', 'sports', 'prediction', 'stake'],\n    personal: ['prefer', 'like', 'name', 'birthday', 'family', 'hobby'],\n    technical: ['code', 'api', 'system', 'workflow', 'error', 'bug', 'feature']\n  };\n\n  const queryLower = userQuery.toLowerCase();\n\n  const scoredResults = results.map(result => {\n    const memory = result.memory || '';\n    const memoryLower = memory.toLowerCase();\n    let finalScore = result.score || 0.5;\n\n    const categories = result.categories || [];\n    if (categories.some(c => queryLower.includes(c.toLowerCase()))) finalScore += 0.15;\n\n    if (result.updated_at || result.created_at) {\n      const timestamp = new Date(result.updated_at || result.created_at).getTime();\n      const age = now - timestamp;\n      if (age < ONE_DAY) finalScore += 0.2;\n      else if (age < ONE_WEEK) finalScore += 0.1;\n      else if (age > 30 * ONE_DAY) finalScore -= 0.1;\n    }\n\n    const detectedTopics = [];\n    for (const [topic, keywords] of Object.entries(topicKeywords)) {\n      if (keywords.some(kw => memoryLower.includes(kw))) {\n        detectedTopics.push(topic);\n        if (keywords.some(kw => queryLower.includes(kw))) finalScore += 0.15;\n      }\n    }\n\n    const accessCount = result.metadata?.accessCount || 0;\n    if (accessCount > 5) finalScore += 0.1;\n    if (accessCount > 10) finalScore += 0.1;\n\n    return { ...result, adjustedScore: Math.min(finalScore, 1.0), detectedTopics };\n  });\n\n  const MIN_SCORE = 0.55; // stricter for speed\n  const filtered = scoredResults\n    .filter(r => r.adjustedScore >= MIN_SCORE)\n    .sort((a, b) => b.adjustedScore - a.adjustedScore)\n    .slice(0, 4); // capped at 4 for faster everlearner\n\n  return {\n    filteredResults: filtered,\n    filterMetrics: {\n      totalInput: results.length,\n      totalOutput: filtered.length,\n      avgAdjustedScore: filtered.length > 0 ? (filtered.reduce((sum, r) => sum + r.adjustedScore, 0) / filtered.length).toFixed(2) : 0,\n      bypassedFilter: false,\n      topTopics: [...new Set(filtered.flatMap(r => r.detectedTopics))].slice(0, 5)\n    }\n  };\n} catch (e) {\n  console.log('filterMem0Results ERROR:', e.message);\n  return {\n    filteredResults: searchResults,\n    filterMetrics: { error: e.message, bypassedFilter: true }\n  };\n}"
+          },
+          "language": {
+            "id": "language",
+            "type": "short-input",
+            "value": "javascript"
+          }
+        },
+        "outputs": {
+          "result": {
+            "type": "json",
+            "description": "Return value from the executed JavaScript function"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "51e98852-c9cb-4616-b234-583f640a94c4": {
+        "id": "51e98852-c9cb-4616-b234-583f640a94c4",
+        "type": "function",
+        "name": "ensureQuery",
+        "position": {
+          "x": 580,
+          "y": 150
+        },
+        "enabled": true,
+        "horizontalHandles": false,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 100,
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "short-input",
+            "value": "try {\n  let rawContent = `<start.input>` || '';\n  let messageContent = String(rawContent).trim();\n\n  console.log('buildMessages - cleaned content:', messageContent);\n\n  if (!messageContent) {\n    messageContent = 'general message';\n  }\n\n  const safeContent = messageContent\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/'/g, \"\\\\'\")\n    .replace(/\"/g, '\\\\\"');\n\n  return safeContent;\n} catch (e) {\n  console.log('buildMessages ERROR:', e.message);\n  return 'general message';\n}"
+          },
+          "language": {
+            "id": "language",
+            "type": "short-input",
+            "value": "javascript"
+          }
+        },
+        "outputs": {
+          "result": {
+            "type": "json",
+            "description": "Return value from the executed JavaScript function"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "93326a99-c132-48e1-bee7-e3ac7d74ca6d": {
+        "id": "93326a99-c132-48e1-bee7-e3ac7d74ca6d",
+        "type": "condition",
+        "name": "detectManualOverride",
+        "position": {
+          "x": 580,
+          "y": 450
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 143,
+        "subBlocks": {
+          "conditions": {
+            "id": "conditions",
+            "type": "short-input",
+            "value": "[{\"id\":\"detect-manual-override-cond-if\",\"title\":\"if\",\"value\":\"(/show (me )?(all )?memories/i.test(`<start.input>`) || /retrieve (all )?memories/i.test(`<start.input>`) || /what do you (remember|know) about/i.test(`<start.input>`) || /list (my )?memories/i.test(`<start.input>`))\"},{\"id\":\"detect-manual-override-cond-else\",\"title\":\"else\",\"value\":\"\"}]"
+          }
+        },
+        "outputs": {
+          "selectedPath": {
+            "type": "json",
+            "description": "Selected execution path"
+          },
+          "selectedOption": {
+            "type": "string",
+            "description": "Selected condition option ID"
+          },
+          "conditionResult": {
+            "type": "boolean",
+            "description": "Condition result"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "5bfa0225-39b2-41eb-ac26-b0d77d120987": {
+        "id": "5bfa0225-39b2-41eb-ac26-b0d77d120987",
+        "type": "function",
+        "name": "buildMessages",
+        "position": {
+          "x": 180,
+          "y": 100
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 100,
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "short-input",
+            "value": "try {\n  let rawContent = `<memoryloop.currentItem>` || '';\n  let parsed = rawContent;\n  \n  // If it's a string representation of an object, try to parse it\n  if (typeof parsed === 'string') {\n    try {\n      parsed = JSON.parse(parsed);\n    } catch(e) {\n      // not JSON, use as-is\n    }\n  }\n  \n  let messageContent = '';\n  if (typeof parsed === 'object' && parsed !== null) {\n    messageContent = parsed.content || JSON.stringify(parsed);\n  } else {\n    messageContent = String(parsed || '').trim();\n  }\n\n  console.log('buildMessages - cleaned content:', messageContent);\n\n  if (!messageContent) {\n    messageContent = 'general message';\n  }\n\n  const safeContent = messageContent\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/'/g, \"\\\\'\")\n    .replace(/\"/g, '\\\\\"');\n\n  return safeContent;\n} catch (e) {\n  console.log('buildMessages ERROR:', e.message);\n  return 'general message';\n}"
+          },
+          "language": {
+            "id": "language",
+            "type": "short-input",
+            "value": "javascript"
+          }
+        },
+        "outputs": {
+          "result": {
+            "type": "json",
+            "description": "Return value from the executed JavaScript function"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "data": {
+          "extent": "parent",
+          "parentId": "40ba2b6c-28fc-4281-b768-3165fcf6dadf"
+        },
+        "locked": true
+      },
+      "d4a5dd26-ab44-47a3-8ed4-0d952d981cdc": {
+        "id": "d4a5dd26-ab44-47a3-8ed4-0d952d981cdc",
+        "type": "mem0",
+        "name": "mem0Search",
+        "position": {
+          "x": 1010,
+          "y": 725
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 230,
+        "subBlocks": {
+          "limit": {
+            "id": "limit",
+            "type": "short-input",
+            "value": 3
+          },
+          "query": {
+            "id": "query",
+            "type": "short-input",
+            "value": "<ensurequery.result>"
+          },
+          "apiKey": {
+            "id": "apiKey",
+            "type": "short-input",
+            "value": null
+          },
+          "userId": {
+            "id": "userId",
+            "type": "short-input",
+            "value": "Test123"
+          },
+          "endDate": {
+            "id": "endDate",
+            "type": "short-input",
+            "value": null
+          },
+          "memoryId": {
+            "id": "memoryId",
+            "type": "short-input",
+            "value": null
+          },
+          "messages": {
+            "id": "messages",
+            "type": "code",
+            "value": null
+          },
+          "operation": {
+            "id": "operation",
+            "type": "short-input",
+            "value": "search"
+          },
+          "startDate": {
+            "id": "startDate",
+            "type": "short-input",
+            "value": null
+          }
+        },
+        "outputs": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of memory IDs found in the search results"
+          },
+          "searchResults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier for the memory"
+                },
+                "hash": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "Hash of the memory content"
+                },
+                "score": {
+                  "type": "number",
+                  "description": "Similarity score from vector search"
+                },
+                "app_id": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "App ID associated with this memory"
+                },
+                "memory": {
+                  "type": "string",
+                  "description": "The content of the memory"
+                },
+                "run_id": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "Run/session ID associated with this memory"
+                },
+                "user_id": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "User ID associated with this memory"
+                },
+                "agent_id": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "Agent ID associated with this memory"
+                },
+                "metadata": {
+                  "type": "json",
+                  "optional": true,
+                  "description": "Custom metadata associated with the memory"
+                },
+                "categories": {
+                  "type": "json",
+                  "optional": true,
+                  "description": "Auto-assigned categories for the memory"
+                },
+                "created_at": {
+                  "type": "string",
+                  "description": "ISO 8601 timestamp when the memory was created"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "description": "ISO 8601 timestamp when the memory was last updated"
+                }
+              }
+            },
+            "description": "Array of search results with memory data and similarity scores"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "ad70f3fa-6e88-443e-981b-d955c37c2c30": {
+        "id": "ad70f3fa-6e88-443e-981b-d955c37c2c30",
+        "type": "function",
+        "name": "performanceLogger",
+        "position": {
+          "x": 1870,
+          "y": 219
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 143,
+        "subBlocks": {
+          "code": {
+            "id": "code",
+            "type": "short-input",
+            "value": "// Aggregate and log filter performance metrics from both memory systems\nconst lettaMetrics = <filterlettamemory.result.filterMetrics> || {};\nconst mem0Metrics = <filtermem0results.result.filterMetrics> || {};\nconst userQuery = `<start.input>`;\nconst timestamp = new Date().toISOString();\n\ntry {\n  // Aggregate metrics\n  const aggregatedMetrics = {\n    timestamp,\n    query: userQuery.substring(0, 100), // truncate for logging\n    letta: {\n      inputCount: lettaMetrics.totalInput || 0,\n      outputCount: lettaMetrics.totalOutput || 0,\n      filteredOut: (lettaMetrics.totalInput || 0) - (lettaMetrics.totalOutput || 0),\n      avgScore: lettaMetrics.avgScore || 0,\n      bypassed: lettaMetrics.bypassedFilter || false,\n      topTopics: lettaMetrics.topTopics || []\n    },\n    mem0: {\n      inputCount: mem0Metrics.totalInput || 0,\n      outputCount: mem0Metrics.totalOutput || 0,\n      filteredOut: (mem0Metrics.totalInput || 0) - (mem0Metrics.totalOutput || 0),\n      avgScore: mem0Metrics.avgAdjustedScore || 0,\n      bypassed: mem0Metrics.bypassedFilter || false,\n      topTopics: mem0Metrics.topTopics || []\n    },\n    combined: {\n      totalInputMemories: (lettaMetrics.totalInput || 0) + (mem0Metrics.totalInput || 0),\n      totalOutputMemories: (lettaMetrics.totalOutput || 0) + (mem0Metrics.totalOutput || 0),\n      overallFilterRate: 0,\n      wasManualOverride: lettaMetrics.bypassedFilter || mem0Metrics.bypassedFilter || false\n    }\n  };\n\n  // Calculate overall filter rate\n  if (aggregatedMetrics.combined.totalInputMemories > 0) {\n    const filtered = aggregatedMetrics.combined.totalInputMemories - aggregatedMetrics.combined.totalOutputMemories;\n    aggregatedMetrics.combined.overallFilterRate = ((filtered / aggregatedMetrics.combined.totalInputMemories) * 100).toFixed(1) + '%';\n  }\n\n  // Log to console for debugging/monitoring\n  console.log('=== MEMORY FILTER PERFORMANCE LOG ===');\n  console.log('Timestamp:', timestamp);\n  console.log('Query:', userQuery.substring(0, 50) + '...');\n  console.log('Letta: ' + aggregatedMetrics.letta.outputCount + '/' + aggregatedMetrics.letta.inputCount + ' memories passed (avg score: ' + aggregatedMetrics.letta.avgScore + ')');\n  console.log('Mem0: ' + aggregatedMetrics.mem0.outputCount + '/' + aggregatedMetrics.mem0.inputCount + ' memories passed (avg score: ' + aggregatedMetrics.mem0.avgScore + ')');\n  console.log('Total filter rate: ' + aggregatedMetrics.combined.overallFilterRate);\n  console.log('Manual override: ' + aggregatedMetrics.combined.wasManualOverride);\n  console.log('=====================================');\n\n  return {\n    metrics: aggregatedMetrics,\n    summary: {\n      totalRetrieved: aggregatedMetrics.combined.totalOutputMemories,\n      totalFiltered: aggregatedMetrics.combined.totalInputMemories - aggregatedMetrics.combined.totalOutputMemories,\n      filterRate: aggregatedMetrics.combined.overallFilterRate,\n      manualOverride: aggregatedMetrics.combined.wasManualOverride\n    }\n  };\n} catch (e) {\n  console.log('performanceLogger ERROR:', e.message);\n  return { error: e.message, metrics: null };\n}"
+          },
+          "language": {
+            "id": "language",
+            "type": "short-input",
+            "value": "javascript"
+          }
+        },
+        "outputs": {
+          "result": {
+            "type": "json",
+            "description": "Return value from the executed JavaScript function"
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Console log output and debug messages from function execution"
+          }
+        },
+        "data": {},
+        "locked": true
+      },
+      "1861317d-72c1-4416-8fd0-6c606b92f11e": {
+        "id": "1861317d-72c1-4416-8fd0-6c606b92f11e",
+        "type": "mem0",
+        "name": "mem0Add 2",
+        "position": {
+          "x": 599,
+          "y": 166
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": true,
+        "triggerMode": false,
+        "height": 201,
+        "subBlocks": {
+          "limit": {
+            "id": "limit",
+            "type": "slider",
+            "value": null
+          },
+          "query": {
+            "id": "query",
+            "type": "long-input",
+            "value": null
+          },
+          "apiKey": {
+            "id": "apiKey",
+            "type": "short-input",
+            "value": "{{MEM0_API_KEY}}"
+          },
+          "userId": {
+            "id": "userId",
+            "type": "short-input",
+            "value": "<start.conversationId>"
+          },
+          "endDate": {
+            "id": "endDate",
+            "type": "short-input",
+            "value": null
+          },
+          "memoryId": {
+            "id": "memoryId",
+            "type": "short-input",
+            "value": null
+          },
+          "messages": {
+            "id": "messages",
+            "type": "short-input",
+            "value": "[{\"role\": \"user\", \"content\": \"<buildmessages2.result>\"}]"
+          },
+          "operation": {
+            "id": "operation",
+            "type": "short-input",
+            "value": "add"
+          },
+          "startDate": {
+            "id": "startDate",
+            "type": "short-input",
+            "value": null
+          }
+        },
+        "outputs": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of memory IDs that were created"
+          },
+          "memories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier for the memory"
+                },
+                "event": {
+                  "type": "string",
+                  "description": "Event type indicating operation performed (ADD, UPDATE, DELETE, NOOP)"
+                },
+                "memory": {
+                  "type": "string",
+                  "description": "The content of the memory"
+                },
+                "metadata": {
+                  "type": "json",
+                  "optional": true,
+                  "description": "Custom metadata associated with the memory"
+                }
+              }
+            },
+            "description": "Array of memory objects that were created"
+          }
+        },
+        "data": {
+          "extent": "parent",
+          "parentId": "40ba2b6c-28fc-4281-b768-3165fcf6dadf"
+        },
+        "locked": true
+      },
+      "a0c733d6-4a8a-4aa5-a8c8-5d22352c8bbe": {
+        "id": "a0c733d6-4a8a-4aa5-a8c8-5d22352c8bbe",
+        "type": "api",
+        "name": "lettaCoreRecap",
+        "position": {
+          "x": -253,
+          "y": 288
+        },
+        "enabled": true,
+        "horizontalHandles": true,
+        "advancedMode": false,
+        "triggerMode": false,
+        "height": 0,
+        "subBlocks": {
+          "url": {
+            "id": "url",
+            "type": "short-input",
+            "value": "https://api.letta.com/v1/agents/agent-50f53bfa-9d01-4b07-8040-5c79953620ab/blocks"
+          },
+          "body": {
+            "id": "body",
+            "type": "code",
+            "value": "{\n  \"label\": \"core_recap\",\n  \"value\": \"<reflection.reasoning>\\n\\nLETTACORE_RECAP:\\n<everlearner.content>\"\n}"
+          },
+          "method": {
+            "id": "method",
+            "type": "dropdown",
+            "value": "POST"
+          },
+          "params": {
+            "id": "params",
+            "type": "table",
+            "value": [
+              {
+                "id": "adcd390a-649c-4a06-b34a-9f41ec492210",
+                "cells": {
+                  "Key": "",
+                  "Value": ""
+                }
+              }
+            ]
+          },
+          "headers": {
+            "id": "headers",
+            "type": "table",
+            "value": [
+              {
+                "id": "67f00651-85a2-4955-9b4a-6b72612a6e9d",
+                "cells": {
+                  "Key": "Authorization",
+                  "Value": "Bearer {{LETTA_API_KEY}}"
+                }
+              },
+              {
+                "id": "0f2ec503-7128-402b-8fce-9b3405dfe863",
+                "cells": {
+                  "Key": "Content-Type",
+                  "Value": "application/json"
+                }
+              },
+              {
+                "id": "12eedc6b-3eb5-405d-b860-f206c1074527",
+                "cells": {
+                  "Key": "",
+                  "Value": ""
+                }
+              }
+            ]
+          },
+          "retries": {
+            "id": "retries",
+            "type": "short-input",
+            "value": null
+          },
+          "timeout": {
+            "id": "timeout",
+            "type": "short-input",
+            "value": null
+          },
+          "retryDelayMs": {
+            "id": "retryDelayMs",
+            "type": "short-input",
+            "value": null
+          },
+          "retryMaxDelayMs": {
+            "id": "retryMaxDelayMs",
+            "type": "short-input",
+            "value": null
+          },
+          "retryNonIdempotent": {
+            "id": "retryNonIdempotent",
+            "type": "switch",
+            "value": null
+          }
+        },
+        "outputs": {
+          "data": {
+            "type": "json",
+            "description": "API response data (JSON, text, or other formats)"
+          },
+          "status": {
+            "type": "number",
+            "description": "HTTP status code (200, 404, 500, etc.)"
+          },
+          "headers": {
+            "type": "json",
+            "description": "HTTP response headers as key-value pairs"
+          }
+        },
+        "data": {},
+        "locked": false
+      }
+    },
+    "edges": [
+      {
+        "id": "e9828796-4dc8-4464-a062-7b9713338ccb",
+        "source": "0b514929-e8d4-470b-982e-ce322da4f1d1",
+        "target": "e83eb4c1-7c84-482c-99d1-0190d46cb559",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "6e736959-a2d8-4130-b430-e9a1d28274b5",
+        "source": "5bfa0225-39b2-41eb-ac26-b0d77d120987",
+        "target": "e871722c-e81a-42d6-8b69-d075751bdd2f",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "23169a69-65fb-4815-ae30-de29affa3d7b",
+        "source": "51e98852-c9cb-4616-b234-583f640a94c4",
+        "target": "d4a5dd26-ab44-47a3-8ed4-0d952d981cdc",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "6a1c754e-b201-4cdf-b352-07251f3272ee",
+        "source": "e83eb4c1-7c84-482c-99d1-0190d46cb559",
+        "target": "be103518-1dcd-4d24-b74d-9c78a32748d5",
+        "sourceHandle": "condition-should-store-condition-001-else",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "6bc1b8a5-2f86-4f0f-8bc4-7a1bbb7242e1",
+        "source": "e83eb4c1-7c84-482c-99d1-0190d46cb559",
+        "target": "40ba2b6c-28fc-4281-b768-3165fcf6dadf",
+        "sourceHandle": "condition-should-store-condition-001-if",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "5c6389bf-2c3f-4714-ba58-28e0e1defdcd",
+        "source": "40ba2b6c-28fc-4281-b768-3165fcf6dadf",
+        "target": "be103518-1dcd-4d24-b74d-9c78a32748d5",
+        "sourceHandle": "loop-end-source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "557de4cb-dc61-4ab6-bb09-9b0a6276c125",
+        "source": "40ba2b6c-28fc-4281-b768-3165fcf6dadf",
+        "target": "5bfa0225-39b2-41eb-ac26-b0d77d120987",
+        "sourceHandle": "loop-start-source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "a95fa871-d05e-4fd4-a52b-3be00cf3bdd6",
+        "source": "d9893f1e-91b9-497f-9b91-8162e685f26d",
+        "target": "0b514929-e8d4-470b-982e-ce322da4f1d1",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "d5043379-ff7a-45f9-ac32-d1b3ee4adf96",
+        "source": "d9893f1e-91b9-497f-9b91-8162e685f26d",
+        "target": "be103518-1dcd-4d24-b74d-9c78a32748d5",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "ccbc1bb6-a72a-4de6-8762-7ce37f6dbeac",
+        "source": "2d63a4b8-0f89-4dc3-baf4-3b3ca0a3d5a0",
+        "target": "fbc5566d-f339-4d22-b3a9-b66ab72be4ef",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "9b890600-bc48-4aad-9c21-42d3125023dc",
+        "source": "d4a5dd26-ab44-47a3-8ed4-0d952d981cdc",
+        "target": "8ec54600-437b-489a-93f6-5b7ca369242d",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "f3affcb9-2fb5-4431-8adc-852457260fd7",
+        "source": "93326a99-c132-48e1-bee7-e3ac7d74ca6d",
+        "target": "fbc5566d-f339-4d22-b3a9-b66ab72be4ef",
+        "sourceHandle": "condition-detect-manual-override-cond-else",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "4188b26b-3629-4907-a5c8-54f0075adcf7",
+        "source": "93326a99-c132-48e1-bee7-e3ac7d74ca6d",
+        "target": "8ec54600-437b-489a-93f6-5b7ca369242d",
+        "sourceHandle": "condition-detect-manual-override-cond-else",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "15a573fe-f646-4070-a1f6-0028f34a7248",
+        "source": "93326a99-c132-48e1-bee7-e3ac7d74ca6d",
+        "target": "fbc5566d-f339-4d22-b3a9-b66ab72be4ef",
+        "sourceHandle": "condition-detect-manual-override-cond-if",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "808bcbed-6f39-481c-9650-7eba265f1bc1",
+        "source": "93326a99-c132-48e1-bee7-e3ac7d74ca6d",
+        "target": "8ec54600-437b-489a-93f6-5b7ca369242d",
+        "sourceHandle": "condition-detect-manual-override-cond-if",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "1d5ed3da-156d-4435-856e-a62e078f313d",
+        "source": "ad70f3fa-6e88-443e-981b-d955c37c2c30",
+        "target": "d9893f1e-91b9-497f-9b91-8162e685f26d",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "189075be-5d9b-48ba-b146-d8420614b040",
+        "source": "fbc5566d-f339-4d22-b3a9-b66ab72be4ef",
+        "target": "d9893f1e-91b9-497f-9b91-8162e685f26d",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "fb3cc3f6-b545-4e4b-bdc9-d0b11a76b445",
+        "source": "fbc5566d-f339-4d22-b3a9-b66ab72be4ef",
+        "target": "ad70f3fa-6e88-443e-981b-d955c37c2c30",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "f3fa01a0-9ebd-40f9-9ade-c3b2a539cff7",
+        "source": "8ec54600-437b-489a-93f6-5b7ca369242d",
+        "target": "d9893f1e-91b9-497f-9b91-8162e685f26d",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "76597558-d754-4472-8afd-69f277a7f384",
+        "source": "8ec54600-437b-489a-93f6-5b7ca369242d",
+        "target": "ad70f3fa-6e88-443e-981b-d955c37c2c30",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "fdd6ed18-0f5f-4666-96ff-9d78f911c5bc",
+        "source": "c7acc8e2-b177-4b5f-b49c-a67d34abd1ae",
+        "target": "51e98852-c9cb-4616-b234-583f640a94c4",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "d2ddc097-febe-4401-9768-6d2d83fcba63",
+        "source": "c7acc8e2-b177-4b5f-b49c-a67d34abd1ae",
+        "target": "ae5c671b-5d1a-4b71-8a7c-95dee4839197",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "924c75ea-99a3-4c22-b1ec-dc7afefc77f1",
+        "source": "c7acc8e2-b177-4b5f-b49c-a67d34abd1ae",
+        "target": "93326a99-c132-48e1-bee7-e3ac7d74ca6d",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "8ab3fb67-afcf-4556-aae6-2b20f4bd1c07",
+        "source": "ae5c671b-5d1a-4b71-8a7c-95dee4839197",
+        "target": "2d63a4b8-0f89-4dc3-baf4-3b3ca0a3d5a0",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "4a2257d0-05bf-4bd1-bc45-4b751998482d",
+        "source": "e871722c-e81a-42d6-8b69-d075751bdd2f",
+        "target": "1861317d-72c1-4416-8fd0-6c606b92f11e",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      },
+      {
+        "id": "7dd5eedf-afaf-4259-bfb8-76440e69a5fc",
+        "source": "a0c733d6-4a8a-4aa5-a8c8-5d22352c8bbe",
+        "target": "be103518-1dcd-4d24-b74d-9c78a32748d5",
+        "sourceHandle": "source",
+        "targetHandle": "target",
+        "type": "default",
+        "data": {}
+      }
+    ],
+    "loops": {
+      "40ba2b6c-28fc-4281-b768-3165fcf6dadf": {
+        "id": "40ba2b6c-28fc-4281-b768-3165fcf6dadf",
+        "nodes": [
+          "e871722c-e81a-42d6-8b69-d075751bdd2f",
+          "5bfa0225-39b2-41eb-ac26-b0d77d120987",
+          "1861317d-72c1-4416-8fd0-6c606b92f11e"
+        ],
+        "iterations": 5,
+        "loopType": "forEach",
+        "enabled": true,
+        "forEachItems": "<reflection.memories>",
+        "whileCondition": "",
+        "doWhileCondition": ""
+      }
+    },
+    "parallels": {},
+    "metadata": {
+      "name": "default-agent",
+      "description": "Your first workflow - start building here!",
+      "exportedAt": "2026-03-18T23:36:32.742Z"
+    },
+    "variables": {
+      "717655fc-38c0-43e1-9249-fd67ce5bfb66": {
+        "id": "717655fc-38c0-43e1-9249-fd67ce5bfb66",
+        "name": "AUTH_HEADER1",
+        "type": "plain",
+        "value": "Bearer [m0-9lINsB2RYFXgsVYD1pPrXTo5hB679YaKTbRBtojP]"
+      },
+      "934ce8c8-855c-41a7-abfa-c3c22c42835c": {
+        "id": "934ce8c8-855c-41a7-abfa-c3c22c42835c",
+        "name": "Memo_api_key",
+        "type": "plain",
+        "value": "m0-9lINsB2RYFXgsVYD1pPrXTo5hB679YaKTbRBtojP"
+      },
+      "70472a5f-85a5-47c6-9349-749a94232355": {
+        "id": "70472a5f-85a5-47c6-9349-749a94232355",
+        "name": "trainingMode",
+        "type": "plain",
+        "value": "false"
+      },
+      "90d134b6-7a07-4d05-a23d-d0680c0ec4cf": {
+        "id": "90d134b6-7a07-4d05-a23d-d0680c0ec4cf",
+        "name": "THE_ODDS_API_KEY",
+        "type": "plain",
+        "value": "a867d68d557a0ade58bf7943590e6f86"
+      },
+      "9676fcde-0f19-4ae0-a51d-bbf5a763519f": {
+        "id": "9676fcde-0f19-4ae0-a51d-bbf5a763519f",
+        "name": "COINMARKETCAP_KEY",
+        "type": "plain",
+        "value": "sk_test_51TCQDMP0SS8JUEZH66tfml0pPl56Pv7FCKcHTKJ1nA3cSog41UcfA8NvbogEXJQIb0VUb7cSpwBVHbna0PzKRTVr00pXbRrb2V"
+      },
+      "fcad7fcc-d2f3-4926-b025-f05174d5beda": {
+        "id": "fcad7fcc-d2f3-4926-b025-f05174d5beda",
+        "name": "variable4",
+        "type": "plain",
+        "value": ""
+      },
+      "20919d96-26fd-4d2e-8157-e8df14945258": {
+        "id": "20919d96-26fd-4d2e-8157-e8df14945258",
+        "name": "variable5",
+        "type": "plain",
+        "value": ""
+      },
+      "b701b207-f0c8-4a11-b0ac-15b8c3e7e79d": {
+        "id": "b701b207-f0c8-4a11-b0ac-15b8c3e7e79d",
+        "name": "variable6",
+        "type": "plain",
+        "value": ""
+      },
+      "5029eb7b-bb7b-4691-ab7e-3f30f0494306": {
+        "id": "5029eb7b-bb7b-4691-ab7e-3f30f0494306",
+        "name": "variable7",
+        "type": "plain",
+        "value": ""
+      },
+      "8f1ad841-8db0-4f9e-b944-a1d85ee6e89f": {
+        "id": "8f1ad841-8db0-4f9e-b944-a1d85ee6e89f",
+        "name": "variable8",
+        "type": "plain",
+        "value": ""
+      }
+    }
+  }
+}
